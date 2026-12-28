@@ -1,0 +1,483 @@
+{
+  "brand": "Bendita Botella",
+  "instagram": "@benditabotella_ec",
+  "whatsapp": "+593 99 541 0442",
+  "currency": "USD",
+  "language": "es",
+  "hero": {
+    "file": "hero-vip.jpg",
+    "width": 2720,
+    "height": 1530,
+    "description": "At-home VIP living-room hero featuring a real Johnnie Walker Blue Label bottle on the marble coffee table."
+  },
+  "logo": "logo/profile-logo.jpg",
+  "promos": [
+    {
+      "id": "promo-old-parr-3",
+      "name": "3 Old Parr 750ml",
+      "price_list_text": "3 old par 750ml x $100",
+      "category": "Promos",
+      "quantity": 3,
+      "volume": "750ml",
+      "price_usd": 100,
+      "unit_price_usd": null,
+      "savings_usd": null,
+      "savings_label": "Combo Especial",
+      "savings_note": "Old Parr has no single-bottle price on the PDF, so savings are not calculated.",
+      "image": "instagram/old-parr-12-750ml-3-bottles.jpg",
+      "alternate_image": "instagram/old-parr-12-750ml.jpg"
+    },
+    {
+      "id": "promo-buchanans-deluxe-3",
+      "name": "3 Buchanan's Deluxe 750ml",
+      "price_list_text": "3 Buchannas deluxe 750ml x $125",
+      "category": "Promos",
+      "quantity": 3,
+      "volume": "750ml",
+      "price_usd": 125,
+      "unit_price_usd": 45,
+      "savings_usd": 10,
+      "savings_label": "Ahorras $10",
+      "image": "instagram/buchanans-deluxe-750ml-3-bottles.jpg"
+    },
+    {
+      "id": "promo-buchanans-pina-2",
+      "name": "2 Buchanan's Piña",
+      "price_list_text": "2 Buchannas piña x $105",
+      "category": "Promos",
+      "quantity": 2,
+      "volume": "750ml",
+      "price_usd": 105,
+      "unit_price_usd": 60,
+      "savings_usd": 15,
+      "savings_label": "Ahorras $15",
+      "image": "instagram/buchanans-pina-2-bottles.jpg"
+    },
+    {
+      "id": "promo-gran-malo-2",
+      "name": "2 Gran Malo",
+      "price_list_text": "2 Gran Malo x $45",
+      "category": "Promos",
+      "quantity": 2,
+      "volume": "750ml",
+      "price_usd": 45,
+      "unit_price_usd": 25,
+      "savings_usd": 5,
+      "savings_label": "Ahorras $5",
+      "savings_note": "Savings assume the EC Gran Malo Spicy Tamarindo 750ml at $25 each (2 x $25 = $50). The imported Gran Malo is $45 each, so confirm which Gran Malo the combo uses before showing the savings badge.",
+      "image": "instagram/gran-malo-spicy-tamarindo-2-bottles.jpg"
+    },
+    {
+      "id": "promo-glenlivet-2",
+      "name": "2 The Glenlivet",
+      "price_list_text": "2 Glengiveth x$80",
+      "category": "Promos",
+      "quantity": 2,
+      "volume": "700ml",
+      "price_usd": 80,
+      "unit_price_usd": 45,
+      "savings_usd": 10,
+      "savings_label": "Ahorras $10",
+      "name_note": "PDF spells this Glengiveth; matched to The Glenlivet Founders Reserve.",
+      "image": "instagram/the-glenlivet-founders-reserve.jpg"
+    },
+    {
+      "id": "promo-johnnie-black-3",
+      "name": "3 Johnnie Walker Black 1L",
+      "price_list_text": "3 Johnnie Black 1L x $125",
+      "category": "Promos",
+      "quantity": 3,
+      "volume": "1L",
+      "price_usd": 125,
+      "unit_price_usd": 45,
+      "savings_usd": 10,
+      "savings_label": "Ahorras $10",
+      "image": "instagram/johnnie-walker-black-label-3-bottles.jpg"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "abuelo-anejo-750ml",
+      "name": "Abuelo Añejo",
+      "price_list_text": "ABUELO AÑEJO 750ML",
+      "category": "Ron",
+      "volume": "750ml",
+      "price_usd": 13,
+      "image": "bottles/abuelo-anejo-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "amarillo-de-manzanares-750ml",
+      "name": "Amarillo de Manzanares",
+      "price_list_text": "AMARILLO DE MANZANARES - 750ML",
+      "category": "Ron",
+      "volume": "750ml",
+      "price_usd": 15,
+      "image": "bottles/amarillo-de-manzanares-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "botran-12-750ml",
+      "name": "Botran 12 Years Old",
+      "price_list_text": "BOTRAN 12 YEARS OLD 750ML",
+      "category": "Ron",
+      "volume": "750ml",
+      "price_usd": 37,
+      "image": "bottles/botran-12-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "botran-18-750ml",
+      "name": "Botran 18 Years Old",
+      "price_list_text": "BOTRAN 18 YEARS OLD 750ML",
+      "category": "Ron",
+      "volume": "750ml",
+      "price_usd": 65,
+      "image": "bottles/botran-18-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "buchanans-18-750ml",
+      "name": "Buchanan's 18 Years Old",
+      "price_list_text": "BUCHANANS 18 YEARS OLD 750 ML",
+      "category": "Whisky",
+      "volume": "750ml",
+      "price_usd": 110,
+      "image": "bottles/buchanans-18-750ml.jpg",
+      "image_source": "packshot"
+    },
+    {
+      "id": "buchanans-deluxe-750ml",
+      "name": "Buchanan's Deluxe",
+      "price_list_text": "BUCHANANS DELUXE 750ML",
+      "category": "Whisky",
+      "volume": "750ml",
+      "price_usd": 45,
+      "image": "instagram/buchanans-deluxe-750ml.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "buchanans-master-1l",
+      "name": "Buchanan's Master",
+      "price_list_text": "BUCHANANS MASTER LITRO",
+      "category": "Whisky",
+      "volume": "1L",
+      "price_usd": 75,
+      "image": "bottles/buchanans-master.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "buchanans-pineapple-750ml",
+      "name": "Buchanan's Pineapple",
+      "price_list_text": "BUCHANANS PINEAPPLE 750ML",
+      "category": "Whisky",
+      "volume": "750ml",
+      "price_usd": 60,
+      "image": "instagram/buchanans-pina-2-bottles.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "chivas-15-700ml",
+      "name": "Chivas Regal 15 Años",
+      "price_list_text": "CHIVAS 15 AÑOS 700ML",
+      "category": "Whisky",
+      "volume": "700ml",
+      "price_usd": 60,
+      "image": "instagram/chivas-regal-15.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "casa-dragones-silver-750ml",
+      "name": "Casa Dragones Silver",
+      "price_list_text": "CASA DRAGONES SILVER 750ML",
+      "category": "Tequila",
+      "volume": "750ml",
+      "price_usd": 145,
+      "image": "bottles/casa-dragones-silver-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "chivas-regal-12-700ml",
+      "name": "Chivas Regal 12 Year Old",
+      "price_list_text": "CHIVAS REGAL 12 YEAR OLD 700ML",
+      "category": "Whisky",
+      "volume": "700ml",
+      "price_usd": 35,
+      "image": "bottles/chivas-regal-12-700ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "don-julio-1942-750ml",
+      "name": "Don Julio 1942",
+      "price_list_text": "DON JULIO 1942 750ML",
+      "category": "Tequila",
+      "volume": "750ml",
+      "price_usd": 200,
+      "image": "instagram/don-julio-1942.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "don-julio-70-750ml",
+      "name": "Don Julio 70",
+      "price_list_text": "DON JULIO 70 750ML",
+      "category": "Tequila",
+      "volume": "750ml",
+      "price_usd": 110,
+      "image": "bottles/don-julio-70-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "don-julio-blanco-750ml",
+      "name": "Don Julio Blanco",
+      "price_list_text": "DON JULIO BLANCO 750ML",
+      "category": "Tequila",
+      "volume": "750ml",
+      "price_usd": 70,
+      "image": "bottles/don-julio-blanco-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "gran-malo-spicy-tamarindo-ec-750ml",
+      "name": "Gran Malo Spicy Tamarindo (EC)",
+      "price_list_text": "EC GRAN MALO SPICY TAMARINDO 750ML",
+      "category": "Licores",
+      "volume": "750ml",
+      "price_usd": 25,
+      "image": "instagram/gran-malo-spicy-tamarindo-2-bottles.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "gran-malo-spicy-tamarindo-imp-750ml",
+      "name": "Gran Malo Spicy Tamarindo (Importado)",
+      "price_list_text": "GRAN MALO SPICY - TAMARINDO 750ML imp",
+      "category": "Licores",
+      "volume": "750ml",
+      "price_usd": 45,
+      "image": "instagram/gran-malo-spicy-tamarindo-2-bottles.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "grey-goose-1l",
+      "name": "Grey Goose",
+      "price_list_text": "GREY GOOSE 1 LITRO",
+      "category": "Vodka",
+      "volume": "1L",
+      "price_usd": 55,
+      "image": "bottles/grey-goose-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "grey-goose-la-poire-1l",
+      "name": "Grey Goose La Poire",
+      "price_list_text": "GREY GOOSE LA POIRE 1 LITRO",
+      "category": "Vodka",
+      "volume": "1L",
+      "price_usd": 60,
+      "image": "bottles/grey-goose-la-poire-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "grey-goose-lorange-1l",
+      "name": "Grey Goose L'Orange",
+      "price_list_text": "GREY GOOSE LORANGE 1 LITRO",
+      "category": "Vodka",
+      "volume": "1L",
+      "price_usd": 60,
+      "image": "bottles/grey-goose-lorange-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "jack-daniels-fire-1l",
+      "name": "Jack Daniel's Fire",
+      "price_list_text": "JACK DANIELS FIRE 1 LITRO",
+      "category": "Whisky",
+      "volume": "1L",
+      "price_usd": 45,
+      "image": "bottles/jack-daniels-fire-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "jack-daniels-no7-1l",
+      "name": "Jack Daniel's No. 7",
+      "price_list_text": "JACK DANIELS NO7 1 LITRO",
+      "category": "Whisky",
+      "volume": "1L",
+      "price_usd": 45,
+      "image": "bottles/jack-daniels-no7-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "jagermeister-1l",
+      "name": "Jägermeister",
+      "price_list_text": "JAGERMEISTER 1 LITRO",
+      "category": "Licores",
+      "volume": "1L",
+      "price_usd": 30,
+      "image": "bottles/jagermeister-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "johnnie-walker-black-1l",
+      "name": "Johnnie Walker Black Label",
+      "price_list_text": "JOHNNIE WALKER BLACK LITRO",
+      "category": "Whisky",
+      "volume": "1L",
+      "price_usd": 45,
+      "image": "instagram/johnnie-walker-black-label-3-bottles.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "johnnie-walker-blue-label-1l",
+      "name": "Johnnie Walker Blue Label",
+      "price_list_text": "JOHNNIE WALKER BLUE LABEL LITRO",
+      "category": "Whisky",
+      "volume": "1L",
+      "price_usd": 280,
+      "image": "instagram/johnnie-walker-blue-label.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "johnnie-walker-blue-label-750ml",
+      "name": "Johnnie Walker Blue Label",
+      "price_list_text": "JOHNNIE WALKER BLUE LABEL 750ML",
+      "category": "Whisky",
+      "volume": "750ml",
+      "price_usd": 235,
+      "image": "instagram/johnnie-walker-blue-label.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "johnnie-walker-gold-1l",
+      "name": "Johnnie Walker Gold Label",
+      "price_list_text": "JOHNNIE WALKER GOLD 1 LITRO",
+      "category": "Whisky",
+      "volume": "1L",
+      "price_usd": 90,
+      "image": "bottles/johnnie-walker-gold-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "johnnie-walker-xr-21-750ml",
+      "name": "Johnnie Walker XR 21",
+      "price_list_text": "JOHNNIE WALKER XR 21 750ML",
+      "category": "Whisky",
+      "volume": "750ml",
+      "price_usd": 175,
+      "image": "bottles/johnnie-walker-xr-21-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "jose-cuervo-gold-750ml",
+      "name": "José Cuervo Gold",
+      "price_list_text": "JOSÉ CUERVO GOLD 750ML",
+      "category": "Tequila",
+      "volume": "750ml",
+      "price_usd": 25,
+      "image": "bottles/jose-cuervo-gold-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "jose-cuervo-silver-750ml",
+      "name": "José Cuervo Silver",
+      "price_list_text": "JOSÉ CUERVO SILVER 750ML",
+      "category": "Tequila",
+      "volume": "750ml",
+      "price_usd": 25,
+      "image": "bottles/jose-cuervo-silver-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "royal-salute-21-750ml",
+      "name": "Royal Salute 21 Years Old",
+      "price_list_text": "MNT ROYAL SALUTE 21 YEARS OLD 750ML",
+      "category": "Whisky",
+      "volume": "750ml",
+      "price_usd": 170,
+      "image": "instagram/royal-salute-21.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "moet-ice-imperial-750ml",
+      "name": "Moët & Chandon Ice Impérial",
+      "price_list_text": "MOET & CHANDON ICE IMPERIAL 750ML",
+      "category": "Champagne",
+      "volume": "750ml",
+      "price_usd": 110,
+      "image": "bottles/moet-ice-imperial-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "royal-salute-21-700ml",
+      "name": "Royal Salute 21 Years Old",
+      "price_list_text": "ROYAL SALUTE 21 YEARS OLD 700ML",
+      "category": "Whisky",
+      "volume": "700ml",
+      "price_usd": 150,
+      "image": "instagram/royal-salute-21.jpg",
+      "image_source": "instagram"
+    },
+    {
+      "id": "moet-imperial-750ml",
+      "name": "Moët & Chandon Impérial",
+      "price_list_text": "MOET & CHANDON IMPERIAL 750ML",
+      "category": "Champagne",
+      "volume": "750ml",
+      "price_usd": 88,
+      "image": "bottles/moet-imperial-750ml.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "patron-silver-1l",
+      "name": "Patrón Silver",
+      "price_list_text": "PATRÓN SILVER LITRO",
+      "category": "Tequila",
+      "volume": "1L",
+      "price_usd": 75,
+      "image": "bottles/patron-silver-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "sheridans-1l",
+      "name": "Sheridan's",
+      "price_list_text": "SHERIDANS 1 LITRO",
+      "category": "Licores",
+      "volume": "1L",
+      "price_usd": 40,
+      "image": "bottles/sheridans-1l.png",
+      "image_source": "packshot"
+    },
+    {
+      "id": "the-glenlivet-founders-reserve-700ml",
+      "name": "The Glenlivet Founders Reserve",
+      "price_list_text": "THE GLENLIVET FOUNDERS RESERVE 700ML",
+      "category": "Whisky",
+      "volume": "700ml",
+      "price_usd": 45,
+      "image": "instagram/the-glenlivet-founders-reserve.jpg",
+      "image_source": "instagram"
+    }
+  ],
+  "counts": {
+    "promos": 6,
+    "catalog": 36
+  },
+  "excluded": [
+    {
+      "item": "JOHNNIE WALKER 18 YEARS OLD 750ML",
+      "reason": "No price on the PDF. Omitted until Javier confirms the price."
+    },
+    {
+      "file": "instagram-assets/johnnie-walker-green-label-15-not-on-price-list.jpg",
+      "reason": "Johnnie Walker Green Label 15 is not on the price list, so it is excluded from this bundle."
+    },
+    {
+      "file": "instagram-assets/reel-2026-12-24.mp4 and reel stills",
+      "reason": "Reel footage, not an editorial product/promo still."
+    }
+  ],
+  "notes": [
+    "Instagram folder contains the 12 verified editorial product/promo JPEGs that match priced items. The brief mentioned 13; after excluding the unpriced Green Label post, 12 remain.",
+    "Bottle packshots are from third-party retailer pages. Fine for build and review; confirm image rights before public launch.",
+    "Do not invent prices. Johnnie Walker 18 stays off the site until priced."
+  ]
+}
