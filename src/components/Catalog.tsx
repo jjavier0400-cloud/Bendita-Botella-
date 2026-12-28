@@ -1,4 +1,4 @@
-import { CATEGORIES, PRODUCTS, formatUsd, normalizeSearch, type Category } from '../data/catalog'
+import { CATEGORIES, PRODUCTS, VIP_PRICE_FLOOR, formatUsd, normalizeSearch, type Category } from '../data/catalog'
 import { AddControl } from './AddControl'
 
 type CatalogProps = {
@@ -76,7 +76,8 @@ export function Catalog({
           <div className="grid">
             {items.map((product) => (
               <article className="card reveal" key={product.id} data-product-id={product.id}>
-                <div className="pedestal">
+                <div className={`pedestal${product.price >= VIP_PRICE_FLOOR ? ' vip-tier' : ''}${product.imageStyle === 'photo' ? ' photo-card' : ''}`}>
+                  {product.price >= VIP_PRICE_FLOOR ? <span className="vip-micro">VIP</span> : null}
                   {product.imageStyle === 'cutout' ? <span className="floor" /> : null}
                   <img
                     className={product.imageStyle}

@@ -9,6 +9,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { HowToOrder } from './components/HowToOrder'
 import { MiniCart } from './components/MiniCart'
+import { StickyCartBar } from './components/StickyCartBar'
 import { VipSpotlight } from './components/VipSpotlight'
 import { PRODUCTS, type Category } from './data/catalog'
 import { CartProvider, useCart } from './hooks/useCart'
@@ -29,6 +30,11 @@ function Storefront() {
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     [],
   )
+
+  useEffect(() => {
+    document.body.classList.toggle('has-cart-bar', count > 0 && !cartOpen)
+    return () => document.body.classList.remove('has-cart-bar')
+  }, [count, cartOpen])
 
   useEffect(() => {
     if (!ageOk || reduceMotion) {
@@ -115,6 +121,7 @@ function Storefront() {
       <VipSpotlight onViewVip={viewVip} onSelect={selectVip} />
       <HowToOrder />
       <Footer />
+      <StickyCartBar visible={!cartOpen} onOpen={() => setCartOpen(true)} />
       <MiniCart open={cartOpen} onClose={() => setCartOpen(false)} />
     </>
   )

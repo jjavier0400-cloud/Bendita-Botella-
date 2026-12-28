@@ -501,6 +501,27 @@ export const VIP_ROWS = [
 export const PRODUCT_BY_ID = Object.fromEntries(PRODUCTS.map((item) => [item.id, item]))
 export const COMBO_BY_ID = Object.fromEntries(COMBOS.map((item) => [item.id, item]))
 
+export const COMBO_UPGRADES: Record<string, { comboId: string; copy: string }> = {
+  'buchanans-deluxe-750ml': {
+    comboId: 'promo-buchanans-deluxe-3',
+    copy: 'Cámbialo al Combo x3 por $125 y ahorra $10',
+  },
+  'buchanans-pineapple-750ml': {
+    comboId: 'promo-buchanans-pina-2',
+    copy: 'Cámbialo al Combo x2 por $105 y ahorra $15',
+  },
+  'the-glenlivet-founders-reserve-700ml': {
+    comboId: 'promo-glenlivet-2',
+    copy: 'Cámbialo al Combo x2 por $80 y ahorra $10',
+  },
+  'johnnie-walker-black-1l': {
+    comboId: 'promo-johnnie-black-3',
+    copy: 'Cámbialo al Combo x3 por $125 y ahorra $10',
+  },
+}
+
+export const VIP_PRICE_FLOOR = 150
+
 export function formatUsd(value: number) {
   return `$${value}`
 }

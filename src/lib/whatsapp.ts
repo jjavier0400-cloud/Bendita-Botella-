@@ -34,10 +34,17 @@ export function lineMeta(id: string) {
   }
 }
 
+export type GiftDetails = {
+  enabled: boolean
+  recipient: string
+  dedication: string
+}
+
 export function buildWhatsAppMessage(
   lines: CartLine[],
   sector: string,
   notes: string,
+  gift?: GiftDetails,
 ) {
   const items = lines
     .map((line) => {
@@ -65,6 +72,16 @@ export function buildWhatsAppMessage(
 
   if (notes.trim()) {
     parts.push(`Notas: ${notes.trim()}`)
+  }
+
+  if (gift?.enabled) {
+    parts.push('Es un regalo.')
+    if (gift.recipient.trim()) {
+      parts.push(`Para: ${gift.recipient.trim()}`)
+    }
+    if (gift.dedication.trim()) {
+      parts.push(`Dedicatoria: ${gift.dedication.trim()}`)
+    }
   }
 
   return parts.join('\n')

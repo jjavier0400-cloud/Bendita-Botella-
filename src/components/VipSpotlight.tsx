@@ -15,6 +15,9 @@ export function VipSpotlight({ onViewVip, onSelect }: VipSpotlightProps) {
         loading="lazy"
       />
       <div className="vip-scrim" />
+      <div className="vip-wordmark" aria-hidden="true">
+        RESERVA
+      </div>
       <div className="vip-copy">
         <div className="vip-tag">Reserva VIP</div>
         <h2>

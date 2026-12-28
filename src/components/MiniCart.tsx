@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { formatUsd } from '../data/catalog'
+import { COMBO_UPGRADES, formatUsd } from '../data/catalog'
 import { useCart } from '../hooks/useCart'
 import { buildWhatsAppMessage, buildWhatsAppUrl, lineMeta } from '../lib/whatsapp'
 
@@ -9,15 +9,34 @@ type MiniCartProps = {
 }
 
 export function MiniCart({ open, onClose }: MiniCartProps) {
-  const { lines, count, total, setQty, remove } = useCart()
+  const { lines, count, total, setQty, remove, replace } = useCart()
   const [sector, setSector] = useState('')
   const [notes, setNotes] = useState('')
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const [isGift, setIsGift] = useState(false)
+  const [recipient, setRecipient] = useState('')
+  const [dedication, setDedication] = useState('')
+
+  const gift = useMemo(
+    () => ({ enabled: isGift, recipient, dedication }),
+    [isGift, recipient, dedication],
+  )
 
   const message = useMemo(
-    () => buildWhatsAppMessage(lines, sector, notes),
-    [lines, sector, notes],
+    () => buildWhatsAppMessage(lines, sector, notes, gift),
+    [lines, sector, notes, gift],
   )
   const href = buildWhatsAppUrl(message)
+
+  const upgrades = useMemo(
+    () =>
+      lines.flatMap((line) => {
+        const offer = COMBO_UPGRADES[line.id]
+        if (!offer) return []
+        return [{ productId: line.id, comboId: offer.comboId, copy: offer.copy }]
+      }),
+    [lines],
+  )
 
   useEffect(() => {
     if (!open) return
@@ -70,24 +89,42 @@ export function MiniCart({ open, onClose }: MiniCartProps) {
                           {meta.detail}
                         </h3>
                         <div className="sub">{meta.subtitle}</div>
-                        <div className="qty">
-                          <button type="button" onClick={() => setQty(line.id, line.qty - 1)} aria-label="Quitar uno">
-                            −
-                          </button>
-                          <b>{line.qty}</b>
-                          <button type="button" onClick={() => setQty(line.id, line.qty + 1)} aria-label="Agregar uno">
-                            +
+                        <div className="qty-row">
+                          <div className="qty">
+                            <button type="button" onClick={() => setQty(line.id, line.qty - 1)} aria-label="Quitar uno">
+                              −
+                            </button>
+                            <b>{line.qty}</b>
+                            <button type="button" onClick={() => setQty(line.id, line.qty + 1)} aria-label="Agregar uno">
+                              +
+                            </button>
+                          </div>
+                          <button
+                            className="remove-icon"
+                            type="button"
+                            aria-label={`Quitar ${meta.name}`}
+                            onClick={() => remove(line.id)}
+                          >
+                            ×
                           </button>
                         </div>
-                        <button className="remove" type="button" onClick={() => remove(line.id)}>
-                          Quitar
-                        </button>
                       </div>
                       <div className="lineprice">{formatUsd(meta.price * line.qty)}</div>
                     </div>
                   )
                 })}
               </div>
+              {upgrades.map((offer) => (
+                <button
+                  key={offer.productId}
+                  className="upgrade-banner"
+                  type="button"
+                  onClick={() => replace(offer.productId, offer.comboId)}
+                >
+                  <span className="upgrade-kicker">Combo</span>
+                  <span>{offer.copy}</span>
+                </button>
+              ))}
               <div className="field">
                 <label htmlFor="sector">
                   Sector o dirección en Manta <span style={{ color: '#94A3B8', fontWeight: 400 }}>(opcional)</span>
@@ -111,14 +148,59 @@ export function MiniCart({ open, onClose }: MiniCartProps) {
                   placeholder="Ej. Entregar después de las 7 pm"
                 />
               </div>
-              <div className="preview">
-                <div className="lbl">Así llegará tu mensaje</div>
-                <div className="bubble">{message}</div>
-              </div>
+              <label className="gift-toggle">
+                <input
+                  type="checkbox"
+                  checked={isGift}
+                  onChange={(event) => setIsGift(event.target.checked)}
+                />
+                ¿Es un regalo?
+              </label>
+              {isGift ? (
+                <>
+                  <div className="field">
+                    <label htmlFor="gift-recipient">
+                      Nombre de quien recibe <span style={{ color: '#94A3B8', fontWeight: 400 }}>(opcional)</span>
+                    </label>
+                    <input
+                      id="gift-recipient"
+                      value={recipient}
+                      onChange={(event) => setRecipient(event.target.value)}
+                      placeholder="Nombre"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="gift-dedication">
+                      Dedicatoria corta <span style={{ color: '#94A3B8', fontWeight: 400 }}>(opcional)</span>
+                    </label>
+                    <input
+                      id="gift-dedication"
+                      value={dedication}
+                      onChange={(event) => setDedication(event.target.value)}
+                      placeholder="Ej. Feliz cumpleaños"
+                    />
+                  </div>
+                </>
+              ) : null}
+              <button
+                className="preview-toggle"
+                type="button"
+                aria-expanded={previewOpen}
+                onClick={() => setPreviewOpen((value) => !value)}
+              >
+                Ver vista previa del mensaje
+              </button>
+              {previewOpen ? (
+                <div className="preview">
+                  <div className="lbl">Así llegará tu mensaje</div>
+                  <div className="bubble">{message}</div>
+                </div>
+              ) : null}
             </>
           )}
         </div>
         <div className="drawer-foot">
+          <div className="ship-note">Costo de envío: se confirma por WhatsApp</div>
           <div className="sumrow">
             <span>Total</span>
             <strong>{formatUsd(total)}</strong>

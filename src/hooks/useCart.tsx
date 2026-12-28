@@ -18,6 +18,7 @@ type CartContextValue = {
   add: (id: string) => void
   setQty: (id: string, qty: number) => void
   remove: (id: string) => void
+  replace: (fromId: string, toId: string) => void
   clear: () => void
 }
 
@@ -61,6 +62,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((current) => current.filter((line) => line.id !== id))
   }, [])
 
+  const replace = useCallback((fromId: string, toId: string) => {
+    setLines((current) => {
+      const from = current.find((line) => line.id === fromId)
+      if (!from) return current
+      const next =
+        from.qty <= 1
+          ? current.filter((line) => line.id !== fromId)
+          : current.map((line) =>
+              line.id === fromId ? { ...line, qty: line.qty - 1 } : line,
+            )
+      const existing = next.find((line) => line.id === toId)
+      if (existing) {
+        return next.map((line) =>
+          line.id === toId ? { ...line, qty: Math.min(99, line.qty + 1) } : line,
+        )
+      }
+      return [...next, { id: toId, qty: 1 }]
+    })
+  }, [])
+
   const clear = useCallback(() => setLines([]), [])
 
   const value = useMemo<CartContextValue>(() => {
@@ -74,9 +95,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
       setQty,
       remove,
+      replace,
       clear,
     }
-  }, [lines, add, setQty, remove, clear])
+  }, [lines, add, setQty, remove, replace, clear])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
