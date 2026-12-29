@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/unlock", "destination": "/api/unlock" },
+    { "source": "/api/session", "destination": "/api/session" }
+  ]
+}
