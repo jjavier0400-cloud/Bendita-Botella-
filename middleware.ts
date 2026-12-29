@@ -1,21 +1,31 @@
 import {
   gateEnabled,
   gatePage,
+  handleUnlockRequest,
   isPublicGateAsset,
   isUnlocked,
+  sitePassword,
 } from './server/gate-core.mjs'
 
 export const config = {
-  matcher: ['/((?!api/unlock).*)'],
+  matcher: ['/:path*'],
 }
 
 export default async function middleware(request: Request) {
-  if (!gateEnabled()) return undefined
-
+  const secret = process.env.SITE_PASSWORD
   const url = new URL(request.url)
+
+  if (request.method === 'POST' && url.pathname === '/api/unlock') {
+    return handleUnlockRequest(request, undefined, secret)
+  }
+
+  if (!gateEnabled(secret)) return undefined
+
   if (isPublicGateAsset(url.pathname)) return undefined
 
-  const unlocked = await isUnlocked(request.headers.get('cookie') ?? '')
+  const cookie =
+    request.headers.get('cookie') ?? request.headers.get('Cookie') ?? ''
+  const unlocked = await isUnlocked(cookie, sitePassword(secret))
   if (unlocked) return undefined
 
   return new Response(gatePage(url.searchParams.get('error') === '1'), {

@@ -4,14 +4,11 @@ import { stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  cookieHeader,
   gateEnabled,
   gatePage,
+  handleUnlockRequest,
   isPublicGateAsset,
   isUnlocked,
-  passwordsMatch,
-  sessionToken,
-  sitePassword,
 } from './gate-core.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -61,36 +58,56 @@ async function serveFile(res, filePath) {
 async function readBody(req) {
   const chunks = []
   for await (const chunk of req) chunks.push(chunk)
-  return Buffer.concat(chunks).toString('utf8')
+  return Buffer.concat(chunks)
+}
+
+function headerValue(value) {
+  if (value == null) return ''
+  return Array.isArray(value) ? value.join(', ') : String(value)
+}
+
+async function toFetchRequest(req, url) {
+  const headers = new Headers()
+  for (const [key, value] of Object.entries(req.headers)) {
+    if (value == null) continue
+    headers.set(key, headerValue(value))
+  }
+  const init = { method: req.method ?? 'GET', headers }
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    init.body = await readBody(req)
+    init.duplex = 'half'
+  }
+  return new Request(url, init)
+}
+
+async function sendFetch(res, response) {
+  const headers = {}
+  response.headers.forEach((value, key) => {
+    if (key.toLowerCase() === 'set-cookie') return
+    headers[key] = value
+  })
+  const cookies =
+    typeof response.headers.getSetCookie === 'function'
+      ? response.headers.getSetCookie()
+      : [response.headers.get('set-cookie')].filter(Boolean)
+  if (cookies.length === 1) headers['Set-Cookie'] = cookies[0]
+  else if (cookies.length > 1) headers['Set-Cookie'] = cookies
+  const body = Buffer.from(await response.arrayBuffer())
+  res.writeHead(response.status, headers)
+  res.end(body)
 }
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://${req.headers.host ?? '127.0.0.1'}`)
-  const cookie = req.headers.cookie ?? ''
+  const cookie = headerValue(req.headers.cookie)
   const enabled = gateEnabled()
   const unlocked = enabled ? await isUnlocked(cookie) : true
-  const secure = req.headers['x-forwarded-proto'] === 'https'
+  const proto = headerValue(req.headers['x-forwarded-proto'])
 
   if (req.method === 'POST' && url.pathname === '/api/unlock') {
-    if (!enabled) {
-      res.writeHead(303, { Location: '/' })
-      res.end()
-      return
-    }
-    const raw = await readBody(req)
-    const params = new URLSearchParams(raw)
-    const ok = await passwordsMatch(params.get('password') ?? '', sitePassword())
-    if (!ok) {
-      res.writeHead(303, { Location: '/?error=1' })
-      res.end()
-      return
-    }
-    const token = await sessionToken(sitePassword())
-    res.writeHead(303, {
-      Location: '/',
-      'Set-Cookie': cookieHeader(token, secure),
-    })
-    res.end()
+    const request = await toFetchRequest(req, url)
+    const response = await handleUnlockRequest(request, proto, process.env.SITE_PASSWORD)
+    await sendFetch(res, response)
     return
   }
 
