@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4173"
+    "preview": "node server/host.mjs",
+    "start": "node server/host.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
